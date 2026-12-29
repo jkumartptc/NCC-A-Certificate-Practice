@@ -13,7 +13,7 @@
    "id": "ot",
    "name": "Obstacle Training",
    "group": "common",
-   "marks": 6,
+   "marks": 5,
    "file": "data/ot.json",
    "count": 12,
    "ta": "தடைப் பயிற்சி"
@@ -22,7 +22,7 @@
    "id": "dr",
    "name": "Drones",
    "group": "common",
-   "marks": 12,
+   "marks": 15,
    "file": "data/dr.json",
    "count": 24,
    "ta": "ட்ரோன்கள்"
@@ -40,7 +40,7 @@
    "id": "nia",
    "name": "NCC Integration & Awareness",
    "group": "common",
-   "marks": 6,
+   "marks": 5,
    "file": "data/nia.json",
    "count": 12,
    "ta": "NCC ஒருமைப்பாடு & விழிப்புணர்வு"
@@ -58,7 +58,7 @@
    "id": "dm",
    "name": "Disaster Management",
    "group": "common",
-   "marks": 30,
+   "marks": 25,
    "file": "data/dm.json",
    "count": 60,
    "ta": "பேரிடர் மேலாண்மை"
@@ -67,7 +67,7 @@
    "id": "ega",
    "name": "Environment & General Awareness",
    "group": "common",
-   "marks": 16,
+   "marks": 20,
    "file": "data/ega.json",
    "count": 32,
    "ta": "சுற்றுச்சூழல் & பொது விழிப்புணர்வு"
@@ -85,7 +85,7 @@
    "id": "sscd",
    "name": "SSCD",
    "group": "common",
-   "marks": 24,
+   "marks": 20,
    "file": "data/sscd.json",
    "count": 48,
    "ta": "சமூக சேவை & சமூக மேம்பாடு"
@@ -94,7 +94,7 @@
    "id": "me",
    "name": "Moral & Ethics",
    "group": "common",
-   "marks": 12,
+   "marks": 10,
    "file": "data/me.json",
    "count": 24,
    "ta": "அறநெறி & ஒழுக்கம்"
@@ -103,7 +103,7 @@
    "id": "pdl",
    "name": "Personality Development & Leadership",
    "group": "common",
-   "marks": 16,
+   "marks": 20,
    "file": "data/pdl.json",
    "count": 35,
    "ta": "ஆளுமை மேம்பாடு & தலைமைப் பண்பு"
@@ -112,7 +112,7 @@
    "id": "cs",
    "name": "Cyber Science",
    "group": "common",
-   "marks": 18,
+   "marks": 20,
    "file": "data/cs.json",
    "count": 36,
    "ta": "சைபர் அறிவியல்"
@@ -121,7 +121,7 @@
    "id": "cc",
    "name": "Career Counselling",
    "group": "common",
-   "marks": 6,
+   "marks": 5,
    "file": "data/cc.json",
    "count": 12,
    "ta": "தொழில் வழிகாட்டுதல்"
@@ -130,7 +130,7 @@
    "id": "ic",
    "name": "Innovation Concept",
    "group": "common",
-   "marks": 8,
+   "marks": 5,
    "file": "data/ic.json",
    "count": 30,
    "ta": "புத்தாக்கக் கருத்து"
@@ -139,7 +139,7 @@
    "id": "pmw",
    "name": "Physical & Mental Wellness",
    "group": "common",
-   "marks": 36,
+   "marks": 40,
    "file": "data/pmw.json",
    "count": 69,
    "ta": "உடல் & மன நலம்"
@@ -157,7 +157,7 @@
    "id": "af",
    "name": "Armed Forces",
    "group": "army",
-   "marks": 16,
+   "marks": 15,
    "file": "data/af.json",
    "count": 32,
    "ta": "ஆயுதப் படைகள்"
@@ -184,7 +184,7 @@
    "id": "mr",
    "name": "Map Reading",
    "group": "army",
-   "marks": 34,
+   "marks": 35,
    "file": "data/mr.json",
    "count": 67,
    "ta": "வரைபடம் படித்தல்"

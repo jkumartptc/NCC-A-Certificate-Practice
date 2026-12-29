@@ -134,7 +134,7 @@ select{width:100%;padding:8px 12px;background:var(--bg);color:var(--ink);border:
 .mode{text-align:start;padding:16px;border:0;color:#fff}
 .mode b{display:block;font:700 24px "Barlow Condensed",sans-serif}
 .mode span{font-size:15px;opacity:.9}
-.m-prac{background:#1b2a6b}.m-test{background:#d52b1e}.m-full{background:#0d6b4a;grid-column:1/-1}
+.m-prac{background:#1b2a6b}.m-test{background:#d52b1e}.m-full{background:#0d6b4a;grid-column:1/-1;border-radius:10px;text-decoration:none}.m-full:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .ta{display:block;font-size:.92em;margin-top:4px;color:var(--mute);font-weight:500}.qtext .ta{color:var(--ink);opacity:.85}
 .credit{color:var(--mute);font-size:14px;text-align:center}
 .sw{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.sw td,.sw th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}.sw td:last-child,.sw th:last-child{text-align:end;white-space:nowrap}
@@ -154,7 +154,7 @@ select{width:100%;padding:8px 12px;background:var(--bg);color:var(--ink);border:
     <div class="modes">
       <button class="mode m-prac" id="goPrac"><b>Practice</b><span>One question at a time, answer shown instantly</span></button>
       <button class="mode m-test" id="goTest"><b>Mock test</b><span>Timed, scored at the end with full review</span></button>
-      <button class="mode m-full" id="goFull"><b>Full Exam Pattern</b><span>100 questions · 60 minutes · all 22 subjects, shared by exam marks</span></button>
+      <a class="mode m-full" href="exam.html"><b>Full Mock Exam / முழு மாதிரித் தேர்வு</b><span>2027 exam pattern: 140 questions, 180 minutes, 350 marks, no negative marks</span></a>
     </div>
   </div>
   <p class="count">Options are shuffled every time, so remember the answer, not its letter.</p>
@@ -241,7 +241,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LENS = [10, 25, 50];
 const LANGS = [['en', 'English'], ['ta', 'தமிழ்'], ['both', 'Both / இரண்டும்']];
-const FULL_N = 100, FULL_MIN = 60;
 let cat = null, cache = {}, len = 25, S = null, tick = null, wrongOnly = false, lang = 'en';
 try { lang = localStorage.getItem('ncca-lang') || 'en'; } catch (e) {}
 
@@ -289,33 +288,18 @@ function show(id) {
 $('enter').addEventListener('click', () => show('home'));
 $('toFront').addEventListener('click', () => { clearInterval(tick); show('landing'); });
 
-// Full exam: share FULL_N questions across subjects by written marks (largest remainder)
-function allocate(subs) {
-  const tot = subs.reduce((a, s) => a + s.marks, 0);
-  const raw = subs.map(s => FULL_N * s.marks / tot);
-  const n = raw.map(Math.floor);
-  let left = FULL_N - n.reduce((a, b) => a + b, 0);
-  raw.map((r, i) => [r - n[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => n[i]++);
-  return n.map((k, i) => Math.min(k, subs[i].count));
-}
 const mkItem = q => { const fixed = q.options.some(o => /^(both|all|none|neither)\b/i.test(o)); const order = fixed ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]); return { q, order, correct: order.indexOf(L.indexOf(q.answer)), pick: null }; };
 
 async function start(mode) {
   let qs;
   try {
-    if (mode === 'full') {
-      const subs = cat.subjects, n = allocate(subs);
-      const per = await Promise.all(subs.map(s => poolOf([s])));
-      qs = shuffle(per.flatMap((p, i) => shuffle(p).slice(0, n[i])));
-    } else {
-      qs = shuffle(await poolOf(chosen()));
-      if (mode === 'test') qs = qs.slice(0, Math.min(len, qs.length));
-    }
+    qs = shuffle(await poolOf(chosen()));
+    if (mode === 'test') qs = qs.slice(0, Math.min(len, qs.length));
   } catch (e) { $('qcount').textContent = 'Could not load questions. Please refresh the page.'; return; }
   S = { mode, i: 0, items: qs.map(mkItem) };
   clearInterval(tick); $('timer').textContent = '';
   if (mode !== 'prac') {
-    S.end = Date.now() + (mode === 'full' ? FULL_MIN * 60000 : qs.length * 36000);
+    S.end = Date.now() + qs.length * 36000;
     tick = setInterval(timer, 500); timer();
   }
   $('submit').classList.toggle('hide', mode === 'prac');
@@ -357,7 +341,7 @@ function finish() {
   $('pct').textContent = pct + '%';
   $('verdict').textContent = pct >= 80 ? 'Excellent, well prepared.' : pct >= 60 ? 'Good. Revise the ones you missed.' : 'Keep practising.';
   $('sOk').textContent = ok; $('sBad').textContent = n - ok - skip; $('sSkip').textContent = skip;
-  // subject-wise table for mock and full tests
+  // subject-wise table for mock tests
   const by = {};
   S.items.forEach(x => { const k = x.q.subject; by[k] = by[k] || { ta: x.q.sta, n: 0, ok: 0 }; by[k].n++; if (x.pick === x.correct) by[k].ok++; });
   const ord = Object.fromEntries(cat.subjects.map((s, i) => [s.name, i]));
@@ -382,7 +366,6 @@ $('lens').addEventListener('click', e => { const b = e.target.closest('[data-n]'
 $('langs').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { lang = b.dataset.l; try { localStorage.setItem('ncca-lang', lang); } catch (e) {} fillLangs(); } });
 $('goPrac').addEventListener('click', () => start('prac'));
 $('goTest').addEventListener('click', () => start('test'));
-$('goFull').addEventListener('click', () => start('full'));
 $('opts').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pick(+b.dataset.k); });
 $('dots').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) { S.i = +b.dataset.j; render(); } });
 $('prev').addEventListener('click', () => { if (S.i > 0) { S.i--; render(); } });
